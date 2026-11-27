@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: "warpdev-macos-26-arm64-12x;snapshot.key=ci;snapshot.ref=${{ github.ref }};snapshot.repo=${{ github.repository }};snapshot.persist=true;node.name=dev-3;image.version=20261112.01"
+    runs-on: "warpdev-macos-26-arm64-12x;snapshot.key=ci2;snapshot.ref=${{ github.ref }};snapshot.repo=${{ github.repository }};snapshot.persist=true;node.name=dev-3;image.version=20261112.01"
 
     steps:
       - uses: actions/checkout@v2
@@ -25,6 +25,8 @@ jobs:
         run: |
           set -x
           sudo mkdir -p /Users/Shared
+          # Benchmark: a Persistent Runner keeps last run's tree here; replace it so this run builds its own commit.
+          rm -rf /Users/Shared/telegram-ios
           cp -R $GITHUB_WORKSPACE /Users/Shared/
           mv /Users/Shared/$(basename $GITHUB_WORKSPACE) /Users/Shared/telegram-ios
 
