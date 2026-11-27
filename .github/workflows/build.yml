@@ -2,13 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, warp-bench-plain, warp-bench-snapshot ]
 
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: "warpdev-macos-26-arm64-12x;snapshot.key=ci;snapshot.ref=${{ github.ref }};snapshot.repo=${{ github.repository }};snapshot.persist=true;node.name=dev-3;image.version=20261112.01"
 
     steps:
       - uses: actions/checkout@v2
@@ -75,6 +75,7 @@ jobs:
 
       - name: Create Release
         id: create_release
+        if: false
         uses: actions/create-release@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -88,6 +89,7 @@ jobs:
 
       - name: Upload Release IPA
         id: upload-release-ipa 
+        if: false
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -99,6 +101,7 @@ jobs:
 
       - name: Upload Release DSYM
         id: upload-release-dsym 
+        if: false
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
